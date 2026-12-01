@@ -1,80 +1,47 @@
-export default function About() {
+
+const focus = [
+  { icon: "🛡️", title: "GRC & IAM", text: "Access reviews, audit evidence, and compliance gaps at TD." },
+  { icon: "⚙️", title: "Secure backends", text: "FastAPI risk engine, REST APIs, SQL data models." },
+  { icon: "⚡", title: "Automation", text: "Power Platform workflows and Python tooling." },
+];
+
+function Terminal() {
   return (
-    <section id="about" className="py-20 px-8 bg-slate-50">
-      <div className="max-w-4xl mx-auto text-center">
-
-        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
-          About Me
-        </h2>
-
-        <p className="text-lg text-slate-600 leading-8 mb-6">
-          I&apos;m <span className="text-blue-600 font-semibold">Ayobami Popoola</span>, a fourth-year Bachelor of Computing (Honours)
-          student at Queen&apos;s University, specializing in cybersecurity. I enjoy
-          building projects at the intersection of software development and
-          security, with experience in Python, FastAPI, React, SQL, and
-          Linux-based systems.
-        </p>
-
-        <p className="text-slate-600 leading-7">
-          I&apos;m particularly interested in <span className="text-blue-600 font-medium">secure backend systems</span>, 
-          risk analysis, and solving real-world technical problems through 
-          hands-on projects and continuous learning.
-        </p>
-
+    <div className="term rv">
+      <div className="tb"><i /><i /><i /></div>
+      <div className="b">
+        <span className="c"># ayobami@toronto</span><br />
+        <span className="k">$</span> whoami<br /><span className="s">ayobami.popoola</span><br />
+        <span className="k">$</span> cat focus.txt<br /><span className="s">secure backend · GRC · risk analysis</span><br />
+        <span className="k">$</span> cat stack.txt<br /><span className="s">python fastapi react sql linux</span><br />
+        <span className="k">$</span> cat status.txt<br /><span className="s">TD cybersecurity intern → Jan 2027</span><br />
+        <span className="k">$</span> <span style={{ animation: "blink 1s steps(1) infinite" }}>▌</span>
       </div>
-    </section>
-  )
+    </div>
+  );
 }
 
-// export default function About() {
-//   return (
-//     <section id="about" className="py-20 px-8 bg-slate-50">
-//       <div className="max-w-4xl mx-auto text-center">
-
-//         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
-//           About Me
-//         </h2>
-
-//         <p className="text-lg text-slate-600 leading-8 mb-6">
-//           I&apos;m <span className="text-blue-600 font-semibold">Ayobami Popoola</span>, a third-year Bachelor of Computing (Honours)
-//           student at Queen&apos;s University, specializing in cybersecurity. I enjoy
-//           building projects at the intersection of software development and
-//           security, with experience in Python, FastAPI, React, SQL, and
-//           Linux-based systems.
-//         </p>
-
-//         <p className="text-slate-600 leading-7">
-//           I&apos;m particularly interested in <span className="text-blue-600 font-medium">secure backend systems</span>, 
-//           risk analysis, and solving real-world technical problems through 
-//           hands-on projects and continuous learning.
-//         </p>
-
-//       </div>
-//     </section>
-//   )
-// }
-// export default function About() {
-//   return (
-//     <section id="about" className="py-16 px-8 bg-white">
-//       <div className="max-w-4xl mx-auto text-center">
-//         <h2 className="text-3xl font-bold text-gray-900 mb-6">
-//           About Me
-//         </h2>
-
-//         <p className="text-lg text-gray-600 leading-8 mb-6">
-//           I&apos;m Ayobami Popoola, a third-year Bachelor of Computing (Honours)
-//           student at Queen&apos;s University, specializing in cybersecurity. I enjoy
-//           building projects at the intersection of software development and
-//           security, with experience in Python, FastAPI, React, SQL, and
-//           Linux-based systems.
-//         </p>
-
-//         <p className="text-gray-600 leading-7">
-//           I&apos;m particularly interested in secure backend systems, risk analysis,
-//           and solving real-world technical problems through hands-on projects and
-//           continuous learning.
-//         </p>
-//       </div>
-//     </section>
-//   )
-// }
+export default function About() {
+  return (
+    <section id="about">
+      <div className="wrap ag">
+        <div className="rv">
+          <div className="eyebrow">// about</div>
+          <h2>Where software meets <span className="grad">security</span>.</h2>
+          <p>
+            I’m a fourth-year <strong>Bachelor of Computing (Honours)</strong> student at Queen’s University, specializing in cybersecurity. I enjoy building at the intersection of software development and security, with experience in Python, FastAPI, React, SQL, and Linux-based systems.
+          </p>
+          <p>
+            I’m especially drawn to <strong>secure backend systems</strong>, risk analysis, and solving real-world technical problems through hands-on projects and continuous learning.
+          </p>
+          <div className="fc">
+            {focus.map((f) => (
+              <div key={f.title}>{f.icon}<b>{f.title}</b>{f.text}</div>
+            ))}
+          </div>
+        </div>
+        <Terminal />
+      </div>
+    </section>
+  );
+}
