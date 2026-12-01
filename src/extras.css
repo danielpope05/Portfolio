@@ -1,0 +1,18 @@
+/* Profile photo: static gradient frame (no rotation) */
+.ph { animation: none; }
+
+/* Two stat cards, centered */
+.stats { grid-template-columns: repeat(2, 1fr); max-width: 640px; margin-left: auto; margin-right: auto; }
+
+/* Certificate: click to enlarge */
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; border-radius: 16px; }
+.zoom img { width: 100%; display: block; }
+.zoom em { position: absolute; right: 12px; bottom: 12px; font: 500 12px Inter, sans-serif; font-style: normal; padding: 6px 12px; border-radius: 99px; background: rgba(5, 11, 24, 0.8); color: #fff; backdrop-filter: blur(6px); transition: 0.25s; }
+.zoom:hover em { background: var(--a); color: #04101f; }
+
+.lb { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: calc(env(safe-area-inset-top, 0px) + 24px) 24px calc(env(safe-area-inset-bottom, 0px) + 24px); background: rgba(3, 6, 14, 0.88); backdrop-filter: blur(8px); cursor: zoom-out; animation: lbIn 0.25s ease; }
+.lb img { max-width: min(1200px, 100%); max-height: 100%; border-radius: 14px; box-shadow: 0 30px 80px -20px #000; background: #fff; }
+.lb button { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 16px); right: 18px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 20px; cursor: pointer; }
+@keyframes lbIn { from { opacity: 0; } }
+/* Hero: more breathing room under the typing line now that the intro paragraph is gone */
+.role { margin-bottom: 34px; }
